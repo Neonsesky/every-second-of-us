@@ -1,5 +1,5 @@
 /* Shady ♥ Nirsh — offline-first, auto-updating */
-const CACHE = "sn-clock-v7";
+const CACHE = "sn-clock-v8";
 const PRECACHE = [
   "./", "./index.html", "./manifest.webmanifest", "./love-notes.json", "./milestone-notes.json",
   "./shady.txt", "./nirsh.txt", "./shady-afterdark.txt", "./nirsh-afterdark.txt",
@@ -11,7 +11,7 @@ const PRECACHE = [
 const NETWORK_FIRST = ["/", "/index.html", "/love-notes.json", "/milestone-notes.json", "/shady.txt", "/nirsh.txt", "/shady-afterdark.txt", "/nirsh-afterdark.txt"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
@@ -25,7 +25,7 @@ self.addEventListener("fetch", (e) => {
   const isNetFirst = NETWORK_FIRST.some((p) => url.pathname.endsWith(p));
   if (isNetFirst) {
     e.respondWith(
-      fetch(e.request)
+      fetch(e.request, { cache: "no-cache" })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(e.request, copy));
