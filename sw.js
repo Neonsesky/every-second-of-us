@@ -1,5 +1,5 @@
 /* Shady ♥ Nirsh — offline-first, auto-updating */
-const CACHE = "sn-clock-v8";
+const CACHE = "sn-clock-v8.1";
 const PRECACHE = [
   "./", "./index.html", "./manifest.webmanifest", "./love-notes.json", "./milestone-notes.json",
   "./shady.txt", "./nirsh.txt", "./shady-afterdark.txt", "./nirsh-afterdark.txt",
